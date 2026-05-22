@@ -1,0 +1,22 @@
+modules:
+  jira:issueContext:
+    - key: risk-score-hello-world-issue-context
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: risk-score
+      description: A hello world issue context.
+      label: Hello World!
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/feb5d14c-383f-4070-858d-ab320a660176
