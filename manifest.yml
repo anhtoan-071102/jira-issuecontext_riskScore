@@ -1,16 +1,24 @@
 modules:
   jira:issueContext:
-    - key: risk-score-hello-world-issue-context
+    - key: risk-score-issue-context
       resource: main
       resolver:
         function: resolver
       render: native
-      title: risk-score
-      description: A hello world issue context.
-      label: Hello World!
+      title: Risk Score
+      label: Risk Score
+      status:
+        type: lozenge
+        value:
+          label: Risk Score
+          type: default
+      dynamicProperties:
+        function: dynamic-properties
   function:
     - key: resolver
       handler: index.handler
+    - key: dynamic-properties
+      handler: index.dynamicPropertiesHandler
 resources:
   - key: main
     path: src/frontend/index.jsx
@@ -20,3 +28,6 @@ app:
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/feb5d14c-383f-4070-858d-ab320a660176
+permissions:
+  scopes:
+    - read:jira-work
